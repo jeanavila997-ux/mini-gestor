@@ -1,0 +1,60 @@
+{
+  "name": "mini-gestor",
+  "productName": "Mini Gestor",
+  "version": "1.0.0",
+  "description": "Painel de projetos, etapas, checklist e conversa.",
+  "author": "Avila",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.avila.minigestor",
+    "productName": "Mini Gestor",
+    "copyright": "Copyright © Avila",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "setup.html",
+      "config.json",
+      "icon.ico",
+      "icon.png",
+      "uninstall.ps1"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "MiniGestor-${version}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mini Gestor",
+      "uninstallDisplayName": "Mini Gestor",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico",
+      "language": "1046",
+      "include": "build/installer.nsh"
+    }
+  }
+}

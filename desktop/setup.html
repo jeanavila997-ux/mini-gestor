@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini Gestor</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #141611;
+        --ink: #f3efe4;
+        --muted: #b7b1a4;
+        --brass: #e0a106;
+        --line: #3a382f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.5 "Segoe UI", sans-serif;
+      }
+      main {
+        width: min(440px, calc(100% - 40px));
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 28px;
+      }
+      .mark {
+        width: 64px;
+        height: 64px;
+        border: 2px solid var(--brass);
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      h1 { margin: 0 0 6px; font-size: 28px; }
+      p { margin: 0 0 18px; color: var(--muted); }
+      label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+      input {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: #1c1e18;
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font: inherit;
+      }
+      button {
+        margin-top: 14px;
+        width: 100%;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: var(--brass);
+        color: #141611;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .err { color: #e07a5f; min-height: 1.2em; margin-top: 10px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark">M</div>
+      <h1>Mini Gestor</h1>
+      <p>Cole o endereço do app para abrir nesta janela de desktop.</p>
+      <form id="form">
+        <label for="url">Endereço</label>
+        <input id="url" name="url" placeholder="https://seu-app.grok.me" autocomplete="off" />
+        <button type="submit">Abrir</button>
+        <div class="err" id="err"></div>
+      </form>
+    </main>
+    <script>
+      const form = document.getElementById("form");
+      const input = document.getElementById("url");
+      const err = document.getElementById("err");
+      window.miniGestor?.getConfig().then((config) => {
+        if (config?.url) input.value = config.url;
+      });
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        err.textContent = "";
+        const url = input.value.trim();
+        if (!/^https?:\/\//i.test(url)) {
+          err.textContent = "Use um endereço que comece com http:// ou https://";
+          return;
+        }
+        try {
+          await window.miniGestor.open(url);
+        } catch (error) {
+          err.textContent = error?.message || "Não foi possível abrir.";
+        }
+      });
+    </script>
+  </body>
+</html>
